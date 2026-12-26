@@ -2108,7 +2108,7 @@
       position: absolute;
       left: 50%;
       top: 122px;
-      height: 256px;
+      height: 188px;
       width: auto;
       transform: translateX(-50%);
       pointer-events: none;
@@ -2400,9 +2400,6 @@
         <img src="assets/natale/pacco7.png" alt="" />
       </button>
       </div>
-
-      <!-- Pulsante discreto modalità test -->
-      <button type="button" id="test-mode-btn" title="Modalità test" aria-label="Modalità test">🧪</button>
 
       <div class="cinema-vignette" aria-hidden="true"></div>
     </main>
@@ -3603,13 +3600,15 @@
       });
     }
 
-    testBtn.addEventListener('click', () => {
-      state.testMode = !state.testMode;
-      testBtn.classList.toggle('active', state.testMode);
-      updateUnlockedPacks();
-      SFX.chime();
-      showToast(state.testMode ? '🧪 Modalità test attiva: tutti i pacchi sbloccati!' : '🔒 Modalità sfida riattivata');
-    });
+    if (testBtn) {
+      testBtn.addEventListener('click', () => {
+        state.testMode = !state.testMode;
+        testBtn.classList.toggle('active', state.testMode);
+        updateUnlockedPacks();
+        SFX.chime();
+        showToast(state.testMode ? '🧪 Modalità test attiva: tutti i pacchi sbloccati!' : '🔒 Modalità sfida riattivata');
+      });
+    }
 
     function openQuadernoGate(gameKey) {
       state.pendingGame = gameKey;
@@ -3736,7 +3735,7 @@
       }),
       setTestMode: (enabled) => {
         state.testMode = !!enabled;
-        testBtn.classList.toggle('active', state.testMode);
+        if (testBtn) testBtn.classList.toggle('active', state.testMode);
         updateUnlockedPacks();
       }
     };
